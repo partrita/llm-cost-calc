@@ -1,0 +1,272 @@
+{
+  "tool": "llm-cost-calc",
+  "version": "0.1.0",
+  "pricing": {
+    "source": "builtin",
+    "updated_at": "2026-12-29",
+    "models": 25,
+    "note": "Reference list prices for illustration only - verify against the provider's official pricing page and override with --pricing FILE."
+  },
+  "inputs": {
+    "files": [
+      "examples/usage.jsonl"
+    ],
+    "records": 238,
+    "first_date": "2026-12-15",
+    "last_date": "2026-12-26"
+  },
+  "options": {
+    "spike_factor": 2.0,
+    "window_days": 7,
+    "min_history": 2
+  },
+  "summary": {
+    "total_cost_usd": 14.853854,
+    "total_cache_savings_usd": 3.080825,
+    "cost_without_cache_usd": 17.934679,
+    "input_tokens": 7666644,
+    "cached_input_tokens": 2805962,
+    "output_tokens": 907840,
+    "cache_hit_rate": 0.365996,
+    "models": 6,
+    "days": 12,
+    "spikes": 1,
+    "spike_excess_usd": 2.684846
+  },
+  "models": [
+    {
+      "model": "claude-sonnet-4-5",
+      "pricing_key": "claude-sonnet-4-5",
+      "provider": "anthropic",
+      "priced": true,
+      "records": 43,
+      "input_tokens": 1503060,
+      "cached_input_tokens": 505113,
+      "output_tokens": 172944,
+      "cache_hit_rate": 0.336056,
+      "cost_usd": 5.739535,
+      "cache_savings_usd": 1.363805
+    },
+    {
+      "model": "claude-opus-4-5",
+      "pricing_key": "claude-opus-4-5",
+      "provider": "anthropic",
+      "priced": true,
+      "records": 16,
+      "input_tokens": 506624,
+      "cached_input_tokens": 199823,
+      "output_tokens": 74900,
+      "cache_hit_rate": 0.394421,
+      "cost_usd": 3.506416,
+      "cache_savings_usd": 0.899203
+    },
+    {
+      "model": "o3",
+      "pricing_key": "o3",
+      "provider": "openai",
+      "priced": true,
+      "records": 34,
+      "input_tokens": 614480,
+      "cached_input_tokens": 168760,
+      "output_tokens": 209572,
+      "cache_hit_rate": 0.274639,
+      "cost_usd": 2.652396,
+      "cache_savings_usd": 0.25314
+    },
+    {
+      "model": "gpt-5",
+      "pricing_key": "gpt-5",
+      "provider": "openai",
+      "priced": true,
+      "records": 25,
+      "input_tokens": 399576,
+      "cached_input_tokens": 144352,
+      "output_tokens": 88568,
+      "cache_hit_rate": 0.361263,
+      "cost_usd": 1.222754,
+      "cache_savings_usd": 0.162396
+    },
+    {
+      "model": "gemini-2.5-flash",
+      "pricing_key": "gemini-2.5-flash",
+      "provider": "google",
+      "priced": true,
+      "records": 70,
+      "input_tokens": 3057064,
+      "cached_input_tokens": 1224625,
+      "output_tokens": 195484,
+      "cache_hit_rate": 0.400589,
+      "cost_usd": 1.130289,
+      "cache_savings_usd": 0.275541
+    },
+    {
+      "model": "gpt-5-mini",
+      "pricing_key": "gpt-5-mini",
+      "provider": "openai",
+      "priced": true,
+      "records": 50,
+      "input_tokens": 1585840,
+      "cached_input_tokens": 563289,
+      "output_tokens": 166372,
+      "cache_hit_rate": 0.355199,
+      "cost_usd": 0.602464,
+      "cache_savings_usd": 0.12674
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-12-15",
+      "records": 16,
+      "input_tokens": 502508,
+      "cached_input_tokens": 196743,
+      "output_tokens": 58888,
+      "cost_usd": 1.153233,
+      "cache_savings_usd": 0.214367,
+      "baseline_usd": null,
+      "ratio": null,
+      "is_spike": false
+    },
+    {
+      "date": "2026-12-16",
+      "records": 19,
+      "input_tokens": 592376,
+      "cached_input_tokens": 237637,
+      "output_tokens": 59820,
+      "cost_usd": 0.851427,
+      "cache_savings_usd": 0.16386,
+      "baseline_usd": null,
+      "ratio": null,
+      "is_spike": false
+    },
+    {
+      "date": "2026-12-17",
+      "records": 15,
+      "input_tokens": 378504,
+      "cached_input_tokens": 105600,
+      "output_tokens": 58164,
+      "cost_usd": 0.812364,
+      "cache_savings_usd": 0.12641,
+      "baseline_usd": 1.00233,
+      "ratio": 0.8105,
+      "is_spike": false
+    },
+    {
+      "date": "2026-12-18",
+      "records": 16,
+      "input_tokens": 514872,
+      "cached_input_tokens": 217814,
+      "output_tokens": 54940,
+      "cost_usd": 0.745097,
+      "cache_savings_usd": 0.186889,
+      "baseline_usd": 0.851427,
+      "ratio": 0.8751,
+      "is_spike": false
+    },
+    {
+      "date": "2026-12-19",
+      "records": 15,
+      "input_tokens": 585900,
+      "cached_input_tokens": 195190,
+      "output_tokens": 54204,
+      "cost_usd": 0.85103,
+      "cache_savings_usd": 0.244414,
+      "baseline_usd": 0.831896,
+      "ratio": 1.023,
+      "is_spike": false
+    },
+    {
+      "date": "2026-12-20",
+      "records": 19,
+      "input_tokens": 575156,
+      "cached_input_tokens": 187674,
+      "output_tokens": 87248,
+      "cost_usd": 1.137922,
+      "cache_savings_usd": 0.163915,
+      "baseline_usd": 0.85103,
+      "ratio": 1.3371,
+      "is_spike": false
+    },
+    {
+      "date": "2026-12-21",
+      "records": 19,
+      "input_tokens": 730488,
+      "cached_input_tokens": 229976,
+      "output_tokens": 79436,
+      "cost_usd": 1.629836,
+      "cache_savings_usd": 0.138597,
+      "baseline_usd": 0.851229,
+      "ratio": 1.9147,
+      "is_spike": false
+    },
+    {
+      "date": "2026-12-22",
+      "records": 54,
+      "input_tokens": 1683796,
+      "cached_input_tokens": 556901,
+      "output_tokens": 210580,
+      "cost_usd": 3.536273,
+      "cache_savings_usd": 0.676807,
+      "baseline_usd": 0.851427,
+      "ratio": 4.1533,
+      "is_spike": true
+    },
+    {
+      "date": "2026-12-23",
+      "records": 15,
+      "input_tokens": 377564,
+      "cached_input_tokens": 123664,
+      "output_tokens": 55000,
+      "cost_usd": 0.840149,
+      "cache_savings_usd": 0.160328,
+      "baseline_usd": 0.851427,
+      "ratio": 0.9868,
+      "is_spike": false
+    },
+    {
+      "date": "2026-12-24",
+      "records": 18,
+      "input_tokens": 662444,
+      "cached_input_tokens": 302970,
+      "output_tokens": 73544,
+      "cost_usd": 1.130246,
+      "cache_savings_usd": 0.40526,
+      "baseline_usd": 0.85103,
+      "ratio": 1.3281,
+      "is_spike": false
+    },
+    {
+      "date": "2026-12-25",
+      "records": 17,
+      "input_tokens": 527708,
+      "cached_input_tokens": 212066,
+      "output_tokens": 63380,
+      "cost_usd": 1.257962,
+      "cache_savings_usd": 0.266326,
+      "baseline_usd": 1.130246,
+      "ratio": 1.113,
+      "is_spike": false
+    },
+    {
+      "date": "2026-12-26",
+      "records": 15,
+      "input_tokens": 535328,
+      "cached_input_tokens": 239727,
+      "output_tokens": 52636,
+      "cost_usd": 0.908315,
+      "cache_savings_usd": 0.333654,
+      "baseline_usd": 1.137922,
+      "ratio": 0.7982,
+      "is_spike": false
+    }
+  ],
+  "spikes": [
+    {
+      "date": "2026-12-22",
+      "cost_usd": 3.536273,
+      "baseline_usd": 0.851427,
+      "ratio": 4.1533,
+      "excess_usd": 2.684846
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,19 @@
+{
+  "updated_at": "2026-12-29",
+  "mode": "merge",
+  "note": "Example custom pricing: overrides gpt-5 with a negotiated rate and adds an internal fine-tuned model.",
+  "models": {
+    "gpt-5": {
+      "provider": "openai",
+      "input": 1.1,
+      "cached_input": 0.11,
+      "output": 8.8
+    },
+    "my-finetune-7b": {
+      "provider": "internal",
+      "input": 0.2,
+      "cached_input": 0.1,
+      "output": 0.6
+    }
+  }
+}

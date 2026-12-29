@@ -1,0 +1,31 @@
+llm-cost-calc 0.1.0 · pricing: examples/pricing-custom.json · updated 2026-12-29 · 26 models
+Note: Example custom pricing: overrides gpt-5 with a negotiated rate and adds an internal fine-tuned model.
+
+MODEL                  PROVIDER   INPUT $/1M  CACHED $/1M  OUTPUT $/1M
+---------------------  ---------  ----------  -----------  -----------
+gpt-5                  openai           1.10         0.11         8.80
+gpt-5-mini             openai           0.25        0.025         2.00
+gpt-5-nano             openai           0.05        0.005         0.40
+gpt-4.1                openai           2.00         0.50         8.00
+gpt-4.1-mini           openai           0.40         0.10         1.60
+gpt-4.1-nano           openai           0.10        0.025         0.40
+gpt-4o                 openai           2.50         1.25        10.00
+gpt-4o-mini            openai           0.15        0.075         0.60
+o3                     openai           2.00         0.50         8.00
+o3-mini                openai           1.10         0.55         4.40
+o4-mini                openai           1.10        0.275         4.40
+claude-opus-4-5        anthropic        5.00         0.50        25.00
+claude-sonnet-4-5      anthropic        3.00         0.30        15.00
+claude-haiku-4-5       anthropic        1.00         0.10         5.00
+claude-opus-4-1        anthropic       15.00         1.50        75.00
+claude-opus-4          anthropic       15.00         1.50        75.00
+claude-sonnet-4        anthropic        3.00         0.30        15.00
+claude-3-5-sonnet      anthropic        3.00         0.30        15.00
+claude-3-5-haiku       anthropic        0.80         0.08         4.00
+claude-3-haiku         anthropic        0.25         0.03         1.25
+gemini-2.5-pro         google           1.25         0.31        10.00
+gemini-2.5-flash       google           0.30        0.075         2.50
+gemini-2.5-flash-lite  google           0.10        0.025         0.40
+gemini-2.0-flash       google           0.10        0.025         0.40
+gemini-2.0-flash-lite  google          0.075      0.01875         0.30
+my-finetune-7b         internal         0.20         0.10         0.60

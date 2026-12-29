@@ -1,0 +1,27 @@
+llm-cost-calc 0.1.0 · 1 file(s) · 16 record(s) · 2026-12-27 → 2026-12-28
+Pricing: builtin · updated 2026-12-29 · 25 models (override with --pricing FILE)
+Note: Reference list prices for illustration only - verify against the provider's official pricing page and override with --pricing FILE.
+
+Summary
+  Total cost                $0.1128
+  Cost without caching      $0.1463
+  Cache savings             $0.0335  (cache hit rate 39.0% · 33,094 of 84,841 input tokens)
+  Tokens                    input 84,841 · cached 33,094 · output 9,527
+  Spikes                    0 day(s) at >= 2x (window 7, min history 2) · excess $0.0000
+
+Models (4)
+  MODEL             RECORDS   INPUT  CACHED  OUTPUT   HIT%  COST USD  SAVED USD
+  ----------------  -------  ------  ------  ------  -----  --------  ---------
+  gpt-4.1                 5  33,686  15,656   3,358  46.5%    0.0708     0.0235
+  claude-haiku-4-5        4  24,293   8,101   1,968  33.3%    0.0268     0.0073
+  gpt-4.1-mini            5  21,839   8,309   3,114  38.0%    0.0112     0.0025
+  gemini-2.5-flash        2   5,023   1,028   1,087  20.5%    0.0040     0.0002
+
+Daily cost (2 day(s))
+  DATE        REC   INPUT  CACHED  OUTPUT  COST USD  BASELINE  RATIO  FLAG
+  ----------  ---  ------  ------  ------  --------  --------  -----  ----
+  2026-12-27    7  32,366  13,149   4,149    0.0462         -      -
+  2026-12-28    9  52,475  19,945   5,378    0.0666         -      -
+
+Spikes (>= 2x the median of the previous up to 7 active days, min history 2)
+  none
