@@ -1,4 +1,4 @@
-llm-cost-calc 0.1.0 · 1 file(s) · 16 record(s) · 2026-12-27 → 2026-12-28
+llm-cost-calc 0.2.0 · 1 file(s) · 16 record(s) · 2026-12-27 → 2026-12-28
 Pricing: builtin · updated 2026-12-29 · 25 models (override with --pricing FILE)
 Note: Reference list prices for illustration only - verify against the provider's official pricing page and override with --pricing FILE.
 

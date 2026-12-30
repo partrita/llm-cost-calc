@@ -1,6 +1,6 @@
 # llm-cost-calc report
 
-- **Tool**: llm-cost-calc 0.1.0
+- **Tool**: llm-cost-calc 0.2.0
 - **Inputs**: `examples/usage.jsonl` — 238 record(s), 2026-12-15 → 2026-12-26
 - **Pricing**: builtin, updated 2026-12-29 — Reference list prices for illustration only - verify against the provider's official pricing page and override with --pricing FILE.
 

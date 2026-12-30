@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/partrita/llm-cost-calc/actions/workflows/ci.yml/badge.svg)](https://github.com/partrita/llm-cost-calc/actions/workflows/ci.yml)
 [![GitHub release](https://img.shields.io/github/v/release/partrita/llm-cost-calc?color=blue)](https://github.com/partrita/llm-cost-calc/releases)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](pyproject.toml)
-[![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](pyproject.toml)
+[![Rust 1.80+](https://img.shields.io/badge/rust-1.80%2B-orange.svg?logo=rust&logoColor=white)](Cargo.toml)
+[![pure Rust](https://img.shields.io/badge/pure%20Rust-single%20binary-brightgreen.svg)](Cargo.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
 **Point it at your token usage logs. Get the bill, the prompt-cache savings and the day the bill tripled — offline, in one command.**
@@ -15,27 +15,44 @@
 - **daily cost spikes** — days whose cost is at least `--spike-factor` (default 2.0x) the median of the previous up to 7 active days,
 - reports as **terminal text**, **GitHub Step Summary-ready Markdown**, or **JSON**.
 
-- **Zero runtime dependencies** — Python 3.10+ standard library only
+- **Zero runtime dependencies** — one static binary with **zero crate dependencies**; no Python, no libc, no config files
 - **Offline** — no API keys, no network calls, nothing leaves your machine
 - **CI-ready exit codes** — `0` ok · `1` input error or `--fail-over` budget exceeded · `2` invalid option
 - **Deterministic output** — no timestamps in reports, so `git diff --exit-code` makes a clean CI dogfood test
+
+`llm-cost-calc` **v0.2.0 is a pure Rust rewrite (single static binary)**: same commands, same reports, same exit codes and
+byte-identical output to v0.1.0 (version string aside), verified by a 506-case Python-vs-Rust parity harness
+(506/506 byte-identical). The v0.1.0 Python implementation is preserved at git tag `v0.1.0`.
+
+<sub>v0.2.0 drops the Python runtime and has no crate dependencies at all (1 package in `Cargo.lock`; JSON, CSV, ISO dates
+and Python-compatible number formatting are in-crate). The release asset is a statically linked x86_64 Linux musl binary
+(0.70 MB, stripped).</sub>
 
 > The built-in prices are **reference list prices** (updated `2026-12-29`, USD per 1M tokens). They are meant for offline estimates — verify against the provider's official pricing page and override with `--pricing FILE` when your contract differs. Batch discounts, long-context surcharges and cache-write premiums are not modeled.
 
 ## Quick start
 
-No install needed — run straight from git with [`uvx`](https://docs.astral.sh/uv/):
+**Prebuilt static binary (Linux x86_64, musl — no libc, no Python):** download the
+`llm-cost-calc-x86_64-unknown-linux-musl` asset from the
+[v0.2.0 release](https://github.com/partrita/llm-cost-calc/releases/tag/v0.2.0), `chmod +x` it and run it:
 
 ```bash
-uvx --from git+https://github.com/partrita/llm-cost-calc \
-  llm-cost-calc report usage.jsonl
+curl -LO https://github.com/partrita/llm-cost-calc/releases/download/v0.2.0/llm-cost-calc-x86_64-unknown-linux-musl
+chmod +x llm-cost-calc-x86_64-unknown-linux-musl
+mv llm-cost-calc-x86_64-unknown-linux-musl ~/.local/bin/llm-cost-calc
+llm-cost-calc version
 ```
 
-Or install it:
+**From source** (Rust 1.80+):
 
 ```bash
-pip install git+https://github.com/partrita/llm-cost-calc
-# PyPI release is planned — until then install from git (or clone + pip install -e .)
+git clone https://github.com/partrita/llm-cost-calc && cd llm-cost-calc
+cargo build --release                                   # target/release/llm-cost-calc
+# or install into ~/.cargo/bin:
+cargo install --path .
+# or a static musl build:
+rustup target add x86_64-unknown-linux-musl
+cargo build --release --target x86_64-unknown-linux-musl
 ```
 
 Try the bundled demo log (238 requests over 12 days, cache hits, one spike day):
@@ -156,7 +173,7 @@ A complete example is in [`examples/pricing-custom.json`](examples/pricing-custo
 
 ```text
 $ llm-cost-calc report examples/usage.jsonl
-llm-cost-calc 0.1.0 · 1 file(s) · 238 record(s) · 2026-12-15 → 2026-12-26
+llm-cost-calc 0.2.0 · 1 file(s) · 238 record(s) · 2026-12-15 → 2026-12-26
 Pricing: builtin · updated 2026-12-29 · 25 models (override with --pricing FILE)
 Note: Reference list prices for illustration only - verify against the provider's official pricing page and override with --pricing FILE.
 
@@ -206,7 +223,7 @@ JSON shape (`--format json`, abbreviated):
 ```json
 {
   "tool": "llm-cost-calc",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "pricing": {"source": "builtin", "updated_at": "2026-12-29", "models": 25, "note": "Reference list prices ..."},
   "inputs": {"files": ["examples/usage.jsonl"], "records": 238, "first_date": "2026-12-15", "last_date": "2026-12-26"},
   "options": {"spike_factor": 2.0, "window_days": 7, "min_history": 2},
@@ -229,7 +246,7 @@ JSON shape (`--format json`, abbreviated):
 `llm-cost-calc models` prints all 25 reference entries (USD per 1M tokens):
 
 ```text
-llm-cost-calc 0.1.0 · pricing: builtin · updated 2026-12-29 · 25 models
+llm-cost-calc 0.2.0 · pricing: builtin · updated 2026-12-29 · 25 models
 Note: Reference list prices for illustration only - verify against the provider's official pricing page and override with --pricing FILE.
 
 MODEL                  PROVIDER   INPUT $/1M  CACHED $/1M  OUTPUT $/1M
@@ -253,8 +270,9 @@ Families covered: OpenAI (`gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-4.1`, `gpt-4
 ```yaml
 - name: Estimate LLM cost and guard the budget
   run: |
-    uvx --from git+https://github.com/partrita/llm-cost-calc \
-      llm-cost-calc report usage/*.jsonl \
+    curl -sSLO https://github.com/partrita/llm-cost-calc/releases/download/v0.2.0/llm-cost-calc-x86_64-unknown-linux-musl
+    chmod +x llm-cost-calc-x86_64-unknown-linux-musl
+    ./llm-cost-calc-x86_64-unknown-linux-musl report usage/*.jsonl \
       --format markdown --output cost-report.md \
       --fail-over 50 --spike-factor 2.0
 
@@ -265,16 +283,63 @@ Families covered: OpenAI (`gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-4.1`, `gpt-4
 
 The step fails (exit 1) when the estimated cost exceeds `--fail-over`, and `cost-report.md` is ready for the job summary.
 
-This repository keeps its workflow template in [`ci/ci.yml`](ci/ci.yml) (because the publishing token had no `workflows` scope). **Copy `ci/ci.yml` to `.github/workflows/ci.yml`** to enable it: ruff + pytest on Python 3.10–3.13, wheel/sdist build, and a dogfood step that runs `examples/run_demo.sh` and fails if the committed example reports are stale.
+This repository keeps its workflow template in [`ci/ci.yml`](ci/ci.yml) (because the publishing token had no `workflows` scope). **Copy `ci/ci.yml` to `.github/workflows/ci.yml`** to enable it: `cargo fmt --check`, clippy (`-D warnings`), 119 tests, release build, CLI exit-code smoke tests, a dogfood diff of the committed example reports, and a static musl build.
+
+## Benchmarks (Python v0.1.0 → Rust v0.2.0)
+
+Warm median of 3 runs after one warm-up run, same machine, same inputs, synthetic seed-20261230 datasets. Every run also
+checked byte-identical output (stdout, stderr, exit code) between the two implementations:
+
+| Case | Python v0.1.0 | Rust v0.2.0 | Speed-up |
+|---|---:|---:|---:|
+| `report` 300k-record JSONL (52 MB) — text | 3.888 s | 0.943 s | 4.12× |
+| `report` 300k JSONL — JSON | 3.825 s | 0.881 s | 4.34× |
+| `report` 300k JSONL — Markdown | 3.929 s | 0.890 s | 4.41× |
+| `report` 300k JSONL — `--spike-factor 1.5 --window-days 14` | 3.908 s | 0.966 s | 4.04× |
+| `report` 300k JSONL — `--fail-over 100` (exit 1) | 4.003 s | 0.941 s | 4.25× |
+| `report` 200k-row CSV with aliases (10 MB) — text | 2.508 s | 0.819 s | 3.06× |
+| `report` 200k-row CSV — JSON | 2.490 s | 0.782 s | 3.19× |
+| `report` 40k-record JSON array — JSON | 0.513 s | 0.138 s | 3.73× |
+| `report` 240-file directory (42 MB, 240k records) — text | 3.165 s | 0.747 s | 4.24× |
+| `report` 240-file directory — JSON | 3.178 s | 0.740 s | 4.30× |
+| `report` 300k JSONL with custom `--pricing` — JSON | 3.646 s | 0.793 s | 4.60× |
+| `models` pricing table — text | 0.044 s | 0.0006 s | 71.7× |
+| `models` pricing table — JSON | 0.045 s | 0.0007 s | 64.9× |
+| `version` (process startup) | 0.044 s | 0.0006 s | 79.0× |
+
+Datasets: 300,000 requests over 45 days and 15 model ids (incl. 70% with cache hits and an unknown model), a 200,000-row
+CSV with aliased columns, a JSON array `{"records": [...]}`, and a 240-file directory tree.
+
+## Parity with v0.1.0
+
+- A Python-vs-Rust parity harness (`parity_results_llm_cost_calc.json`, kept with the migration notes) ran **506 cases**
+  comparing stdout, stderr, exit code and every generated file: **506/506 byte-identical, 0 mismatches**. Cases cover the
+  full argparse surface (report/models/version help, `--version`, invalid choices, invalid float/int values, option
+  validation messages, attached `-oFILE`/`-o=FILE`, `--`, unknown flags), JSONL/NDJSON/CSV/JSON parsing (every alias,
+  duplicate/normalised keys, quoted thousands, CRLF, lone CR, multi-line quoted fields, BOM, invalid UTF-8, nesting depth),
+  ~150 timestamp forms (valid and invalid, offsets, fractional seconds, lowercase `z`), directory walks with skipped dirs
+  and symlinks, pricing merge/replace and 23 invalid pricing files, aggregation/spike edge cases (boundary ratio, window,
+  min-history, zero baseline, sorting ties, unknown-model warnings), and 24 seeded fuzz logs × 5 option sets plus 4 fuzz
+  CSV tables.
+- The date/time parser is a port of CPython 3.12 `datetime.fromisoformat` (extended/basic forms, any single-character
+  date/time separator, fractional seconds to 6 digits, `±HH[:MM[:SS[.ffffff]]]` offsets with 99-minute/99-second
+  extensions); the CSV reader is a port of CPython `csv.reader` (excel dialect, identical line counting and
+  `new-line character seen in unquoted field` error); float sums use Neumaier summation and `round(x, 6)`/`round(x, 4)`
+  and JSON floats use Python's `repr(float)` formatting.
+- Deliberate difference: long options must be spelled out in full — argparse's unambiguous-prefix abbreviation is not
+  supported and is reported as `unrecognized arguments`.
+- Known edge: a JSON document nested thousands of levels deep is parsed by the Rust binary up to ~9,996 levels and returns
+  a clean error beyond that; CPython raises an uncaught `RecursionError` above ~1,000–9,000 levels depending on stack
+  depth. Both exit `1`; only the message differs on such pathological input.
 
 ## Development
 
 ```bash
-python -m venv .venv && . .venv/bin/activate
-pip install -e ".[dev]"
-ruff check .
-pytest                 # 115 tests
-bash examples/run_demo.sh   # regenerate the committed example reports
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test            # 119 tests (36 unit + parsing/pricing/report/render/cli/examples integration)
+cargo build --release
+bash examples/run_demo.sh   # regenerate the committed example reports (uses target/release binary by default)
 ```
 
 ## How this project is tested
@@ -283,8 +348,8 @@ bash examples/run_demo.sh   # regenerate the committed example reports
 - Parsing: JSONL/NDJSON/CSV/JSON, every alias, timestamp variants, quoted CSV numbers, recursion and skipped dirs, line-numbered errors for bad tokens, timestamps, cached > input, malformed JSON and missing header columns.
 - Report: formula checks, per-model/per-day aggregation, sorting, unknown-model warnings, spike median/window/min-history/boundary behaviour and zero-baseline guard.
 - Rendering: text/Markdown/JSON structure and values, warnings and empty-spike cases, models listing in all formats.
-- CLI: all exit codes (`0`/`1`/`2`), `--fail-over`, `--output`, invalid option values, `python -m llm_cost_calc`.
-- Dogfood: the committed `examples/report.{txt,md,json}`, `report-csv.txt` and `models-custom.txt` must match fresh runs byte-for-byte.
+- CLI (real binary): all exit codes (`0`/`1`/`2`), `--fail-over`, `--output`, invalid option values, short-option attached values, argparse error texts.
+- Dogfood: the committed `examples/report.{txt,md,json}`, `report-csv.txt` and `models-custom.txt` must match fresh runs byte-for-byte, and `examples/run_demo.sh` must succeed.
 
 ## Roadmap
 
@@ -294,7 +359,7 @@ bash examples/run_demo.sh   # regenerate the committed example reports
 - [ ] Optional cache-write (`cache_creation_input_tokens`) pricing
 - [ ] `compare` subcommand: two periods or two pricing tables side by side
 - [ ] `pricing update` helper that checks a local override file for missing models
-- [ ] PyPI release (`pip install llm-cost-calc`)
+- [ ] Prebuilt binaries for macOS/Windows and a Homebrew tap
 
 ## License
 

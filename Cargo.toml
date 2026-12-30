@@ -1,0 +1,41 @@
+[package]
+name = "llm-cost-calc"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Offline LLM token-usage cost calculator: per-model cost, prompt-cache savings and daily spikes from JSONL/CSV usage logs. Pure Rust single static binary."
+readme = "README.md"
+license = "MIT"
+authors = ["Taeyoon Kim <partrita@users.noreply.github.com>"]
+repository = "https://github.com/partrita/llm-cost-calc"
+keywords = [
+    "llm",
+    "cost",
+    "token-usage",
+    "pricing",
+    "prompt-cache",
+    "openai",
+    "anthropic",
+    "gemini",
+    "cli",
+]
+categories = ["command-line-utilities", "development-tools"]
+
+[lib]
+name = "llm_cost_calc"
+path = "src/lib.rs"
+
+[[bin]]
+name = "llm-cost-calc"
+path = "src/main.rs"
+
+[dependencies]
+# Zero external dependencies: everything (JSON, CSV, ISO dates, formatting) is in-crate,
+# so the binary builds with no C toolchain and links statically with musl.
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

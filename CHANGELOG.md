@@ -2,6 +2,35 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-30
+
+### Changed
+
+- **Rewritten in pure Rust** — the CLI is now a single statically linked binary (x86_64 Linux musl, 705,144 B / 0.70 MB,
+  stripped, static-pie) with **zero crate dependencies** (1 package in `Cargo.lock`; no C compiler, no Python runtime, no
+  libc needed). The v0.1.0 Python implementation remains in git history at tag `v0.1.0`.
+- CLI parity preserved 1:1: `report`, `models`, `version`, `--version`, `--help`, verbatim argparse help/usage texts,
+  argparse error messages, option validation messages and exit codes (`0` ok · `1` input/pricing error or `--fail-over`
+  exceeded · `2` invalid option / unwritable output), all three report formats, `--output` stderr notes and identical
+  JSON structure, ordering and Python float formatting. Verified by a **506-case Python-vs-Rust parity harness: 506/506
+  byte-identical** (stdout, stderr, exit code and generated files; 0 mismatches) — argparse surface, JSONL/NDJSON/CSV/JSON
+  parsing with every alias, ~150 valid/invalid timestamp forms, directory walks (skipped dirs, symlinks, hidden dirs), 23
+  invalid pricing files, aggregation/spike edge cases, 24 seeded fuzz logs × 5 option sets and 4 fuzz CSV tables.
+- In-crate CPython-compatible components: `datetime.fromisoformat` port (`src/isodate.rs`), `csv.reader` port
+  (`src/csv.rs`, excel dialect incl. line counting and lone-CR error), JSON parser/serializer with `JSONDecodeError`
+  positions, unbounded ints and `repr(float)` (`src/json.rs`), Neumaier `sum`, `round(x, n)` and `%.4f`/`%g` formatting
+  (`src/pyfmt.rs`), and `Path.read_text()` universal newlines.
+- Deliberate difference: long options must be spelled out in full (argparse's unambiguous-prefix abbreviation is reported
+  as `unrecognized arguments`). Known edge: JSON nested thousands of levels deep parses up to ~9,996 levels and then
+  returns a clean error, while CPython raises an uncaught `RecursionError` above ~1,000–9,000 levels (both exit `1`).
+- Performance: 3.1×–4.6× faster than v0.1.0 on 300k-record JSONL, 200k-row CSV, directory and custom-pricing reports;
+  65×–79× faster on `models`/`version` startup (warm median of 3 runs, parity-checked). Loading uses a zero-allocation
+  path for already-normalised JSON keys.
+- Python packaging removed (`pyproject.toml`, `src/llm_cost_calc/`, pytest suite); the pytest suite (119 tests) was ported
+  to Rust integration tests under `tests/` plus in-crate unit tests. Example reports regenerated with the v0.2.0 binary
+  (version string only). `ci/ci.yml` is now a Rust CI workflow; README updated with Rust install, benchmark table and
+  parity notes.
+
 ## [0.1.0] - 2026-12-29
 
 ### Added

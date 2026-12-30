@@ -1,4 +1,4 @@
-llm-cost-calc 0.1.0 · pricing: examples/pricing-custom.json · updated 2026-12-29 · 26 models
+llm-cost-calc 0.2.0 · pricing: examples/pricing-custom.json · updated 2026-12-29 · 26 models
 Note: Example custom pricing: overrides gpt-5 with a negotiated rate and adds an internal fine-tuned model.
 
 MODEL                  PROVIDER   INPUT $/1M  CACHED $/1M  OUTPUT $/1M

@@ -8,8 +8,10 @@ if [ -n "${LLM_COST_CALC_BIN:-}" ]; then
   BIN="$LLM_COST_CALC_BIN"
 elif command -v llm-cost-calc >/dev/null 2>&1; then
   BIN="llm-cost-calc"
+elif [ -x target/release/llm-cost-calc ]; then
+  BIN="target/release/llm-cost-calc"
 else
-  BIN="python3 -m llm_cost_calc"
+  BIN="cargo run --quiet --release --"
 fi
 
 run() {
