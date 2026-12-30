@@ -9,7 +9,7 @@ description = "Offline LLM cost calculator: read JSONL/CSV token usage logs, est
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
-authors = [{ name = "Kim Taeyun" }]
+authors = [{ name = "Taeyoon Kim" }]
 keywords = [
     "llm",
     "cost",

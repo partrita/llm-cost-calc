@@ -298,4 +298,4 @@ bash examples/run_demo.sh   # regenerate the committed example reports
 
 ## License
 
-MIT © 2026 Kim Taeyun — see [LICENSE](LICENSE).
+MIT © 2026 Taeyoon Kim — see [LICENSE](LICENSE).
